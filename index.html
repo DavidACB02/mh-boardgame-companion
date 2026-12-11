@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monster Hunter World — Companion</title>
+  <link rel="stylesheet" href="src/themes/base.css">
+  <link rel="stylesheet" href="src/themes/ancient-forest.css" id="theme-stylesheet">
+  <link rel="stylesheet" href="src/screens/menu.css">
+</head>
+<body data-theme="ancient-forest" data-music="mute">
+
+  <div id="app">
+    <div id="screen-menu" class="screen active">
+
+      <!-- Capa de ambiente animado -->
+      <div class="theme-atmosphere" id="atmosphere">
+        <div class="atmosphere-layer layer-back"></div>
+        <div class="atmosphere-layer layer-mid"></div>
+        <div class="atmosphere-layer layer-particles" id="particles"></div>
+        <div class="atmosphere-overlay"></div>
+      </div>
+
+      <!-- Logo -->
+      <header class="menu-header">
+        <div class="logo-block">
+          <div class="logo-eyebrow">Monster Hunter World</div>
+          <h1 class="logo-title">Companion</h1>
+          <div class="logo-sub">Tablero Digital</div>
+        </div>
+      </header>
+
+      <!-- Controles principales -->
+      <main class="menu-main">
+
+        <!-- Gestión de cazadores (requiere configurar antes de cargar partida) -->
+        <section class="menu-section hunters-section">
+          <div class="section-label">Cazadores activos</div>
+          <div class="hunters-slots" id="hunters-slots">
+            <!-- Se genera dinámicamente -->
+          </div>
+          <button class="btn-manage-hunters" id="btn-hunters">
+            <span class="btn-icon">⚔</span>
+            Gestionar cazadores
+          </button>
+        </section>
+
+        <!-- Acciones de partida -->
+        <section class="menu-section game-section">
+          <button class="menu-btn primary" id="btn-new-game">
+            <span class="btn-label">Nueva partida</span>
+            <span class="btn-hint">Iniciar campaña</span>
+          </button>
+          <button class="menu-btn" id="btn-load-game">
+            <span class="btn-label">Cargar partida</span>
+            <span class="btn-hint">Continuar campaña</span>
+          </button>
+          <button class="menu-btn danger" id="btn-delete-game">
+            <span class="btn-label">Borrar partida</span>
+            <span class="btn-hint">Eliminar guardado</span>
+          </button>
+        </section>
+
+        <!-- Switch de música triple -->
+        <section class="menu-section music-section">
+          <div class="section-label">Música</div>
+          <div class="music-switch" id="music-switch">
+            <button class="music-opt" data-value="new" title="Wilds y World">
+              <span class="music-icon">🎵</span>
+              <span>Nuevos</span>
+            </button>
+            <button class="music-opt" data-value="old" title="Clásicos MH">
+              <span class="music-icon">🎶</span>
+              <span>Clásicos</span>
+            </button>
+            <button class="music-opt active" data-value="mute">
+              <span class="music-icon">🔇</span>
+              <span>Silencio</span>
+            </button>
+          </div>
+          <div class="music-now-playing" id="now-playing" hidden>
+            <span class="np-dot"></span>
+            <span id="np-track">—</span>
+          </div>
+        </section>
+
+        <!-- Selector de tema/bioma (debug / testing) -->
+        <section class="menu-section theme-section">
+          <div class="section-label">Bioma actual</div>
+          <div class="theme-switch" id="theme-switch">
+            <button class="theme-opt active" data-theme="ancient-forest">
+              <span class="theme-dot forest"></span>
+              Bosque Ancestral
+            </button>
+            <button class="theme-opt" data-theme="wildspire-waste">
+              <span class="theme-dot desert"></span>
+              Páramo Agreste
+            </button>
+            <button class="theme-opt" data-theme="iceborne">
+              <span class="theme-dot ice"></span>
+              Iceborne
+            </button>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Versión -->
+      <footer class="menu-footer">
+        <span>v0.1.0 — Alpha</span>
+        <span>MHW Companion · No oficial</span>
+      </footer>
+
+    </div>
+
+    <!-- Pantalla de gestión de cazadores (se monta aquí) -->
+    <div id="screen-hunters" class="screen"></div>
+
+    <!-- Modal overlay -->
+    <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-box" id="modal-box"></div>
+    </div>
+
+  </div>
+
+  <!-- Audio engine -->
+  <audio id="audio-player" loop></audio>
+
+  <script src="src/engine/state.js"></script>
+  <script src="src/engine/save.js"></script>
+  <script src="src/audio/music.js"></script>
+  <script src="src/themes/theme-engine.js"></script>
+  <script src="src/components/modal.js"></script>
+  <script src="src/screens/menu.js"></script>
+  <script src="src/screens/hunters.js"></script>
+  <script src="src/engine/app.js"></script>
+</body>
+</html>

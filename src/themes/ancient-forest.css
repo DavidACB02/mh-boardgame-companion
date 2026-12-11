@@ -1,0 +1,67 @@
+/* ============================================================
+   TEMA: BOSQUE ANCESTRAL (Ancient Forest)
+   Verde profundo, musgo, luz filtrada entre hojas —
+   pero el gremio sigue siendo el gremio: pergamino y latón
+   se mantienen como identidad de UI, el verde es solo ambiente
+   ============================================================ */
+
+[data-theme="ancient-forest"] {
+  --c-bg-deep:      #0a0f08;
+  --c-bg-surface:   #131a0e;
+  --c-bg-card:      #1a2214;
+  --c-accent:       #b8c878;        /* latón con pátina verde — sigue siendo metal del gremio */
+  --c-accent-bright:#d4e89c;
+  --c-accent-glow:  #b8c87833;
+  --c-wax:          #8b3a2e;
+  --c-danger:       #c44830;
+  --c-text-primary: #d8d4b8;        /* pergamino con tinte verdoso, no verde puro */
+  --c-text-muted:   #8a9468;
+  --c-text-dim:     #3a4a2a;
+  --c-border:       #243018;
+  --c-border-accent:#3a4a26;
+
+  --atm-particle:   #7ec87a44;
+
+  /* Fondo de las capas atmosféricas — ambiente del bioma */
+  --atm-back: radial-gradient(ellipse at 50% 110%, #142410 0%, #0a0f08 70%);
+  --atm-mid:  radial-gradient(ellipse at 20% 80%, #1a3015 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 60%, #142410 0%, transparent 50%);
+}
+
+[data-theme="ancient-forest"] .layer-back {
+  background: var(--atm-back);
+}
+
+[data-theme="ancient-forest"] .layer-mid {
+  background: var(--atm-mid);
+  animation: forest-breathe 8s ease-in-out infinite alternate;
+}
+
+[data-theme="ancient-forest"] .logo-title {
+  text-shadow: 0 1px 0 rgba(0,0,0,0.8), 0 0 32px #b8c87855, 0 0 60px #7ec87a22;
+}
+
+@keyframes forest-breathe {
+  from { opacity: 0.6; transform: scale(1); }
+  to   { opacity: 1;   transform: scale(1.02); }
+}
+
+/* Rayos de luz del bosque */
+[data-theme="ancient-forest"] .layer-mid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -20deg,
+    transparent 0px,
+    transparent 80px,
+    #7ec87a05 80px,
+    #7ec87a05 160px
+  );
+  animation: light-rays 12s ease-in-out infinite alternate;
+}
+
+@keyframes light-rays {
+  from { transform: skewX(-2deg); opacity: 0.5; }
+  to   { transform: skewX(2deg);  opacity: 1; }
+}

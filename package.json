@@ -1,0 +1,8 @@
+{
+  "name": "mhw-boardgame-companion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "App companion para el juego de mesa de Monster Hunter World",
+  "scripts": { "start": "node server/server.js" },
+  "dependencies": { "ws": "^8.18.0" }
+}

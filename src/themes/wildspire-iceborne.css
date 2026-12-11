@@ -1,0 +1,122 @@
+/* ============================================================
+   TEMA: PÁRAMO AGRESTE (Wildspire Waste)
+   Arena, ocre, calor, luz dura
+   ============================================================ */
+
+[data-theme="wildspire-waste"] {
+  --c-bg-deep:      #120a02;
+  --c-bg-surface:   #1e1005;
+  --c-bg-card:      #2a1808;
+  --c-accent:       #e8943a;        /* naranja arena */
+  --c-accent-warm:  #c8a96e;
+  --c-accent-glow:  #e8943a33;
+  --c-danger:       #c44830;
+  --c-text-primary: #e8d4b4;
+  --c-text-muted:   #8a6a3a;
+  --c-text-dim:     #4a2a0a;
+  --c-border:       #3a1e08;
+  --c-border-accent:#5a3010;
+
+  --atm-particle:   #e8943a33;
+}
+
+[data-theme="wildspire-waste"] .layer-back {
+  background: radial-gradient(ellipse at 50% 120%, #3a1e08 0%, #120a02 65%);
+}
+
+[data-theme="wildspire-waste"] .layer-mid {
+  background:
+    radial-gradient(ellipse at 70% 90%, #4a2a0a 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 70%, #3a1e08 0%, transparent 60%);
+  animation: desert-heat 6s ease-in-out infinite alternate;
+}
+
+[data-theme="wildspire-waste"] .logo-title {
+  text-shadow: 0 0 40px #e8943a66, 0 0 80px #e8943a22;
+}
+
+/* Distorsión de calor */
+[data-theme="wildspire-waste"] .layer-mid::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(
+    to top,
+    #e8943a08 0%,
+    transparent 100%
+  );
+  animation: heat-shimmer 3s ease-in-out infinite alternate;
+}
+
+@keyframes desert-heat {
+  from { opacity: 0.7; transform: translateY(0); }
+  to   { opacity: 1;   transform: translateY(-4px); }
+}
+
+@keyframes heat-shimmer {
+  from { transform: scaleX(1.0) scaleY(1.0); opacity: 0.5; }
+  to   { transform: scaleX(1.01) scaleY(1.02); opacity: 1; }
+}
+
+/* ============================================================
+   TEMA: ICEBORNE / TUNDRA
+   Azul glacial, blanco, hielo, frío
+   ============================================================ */
+
+[data-theme="iceborne"] {
+  --c-bg-deep:      #020810;
+  --c-bg-surface:   #051020;
+  --c-bg-card:      #0a1830;
+  --c-accent:       #60c4e8;        /* azul glacial */
+  --c-accent-warm:  #c8a96e;
+  --c-accent-glow:  #60c4e833;
+  --c-danger:       #c44830;
+  --c-text-primary: #c8dce8;
+  --c-text-muted:   #4a7a9a;
+  --c-text-dim:     #1a3a4a;
+  --c-border:       #0a2a3a;
+  --c-border-accent:#1a4a5a;
+
+  --atm-particle:   #60c4e844;
+}
+
+[data-theme="iceborne"] .layer-back {
+  background: radial-gradient(ellipse at 50% 100%, #0a2040 0%, #020810 70%);
+}
+
+[data-theme="iceborne"] .layer-mid {
+  background:
+    radial-gradient(ellipse at 20% 80%, #0a3050 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 50%, #051830 0%, transparent 50%);
+  animation: ice-pulse 10s ease-in-out infinite alternate;
+}
+
+[data-theme="iceborne"] .logo-title {
+  text-shadow: 0 0 40px #60c4e866, 0 0 80px #60c4e822;
+}
+
+/* Copos de nieve cayendo (partículas CSS puras) */
+[data-theme="iceborne"] .layer-mid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, #60c4e822 1px, transparent 1px),
+    radial-gradient(circle, #60c4e811 1px, transparent 1px);
+  background-size: 60px 60px, 100px 100px;
+  background-position: 0 0, 30px 30px;
+  animation: snow-fall 20s linear infinite;
+}
+
+@keyframes ice-pulse {
+  from { opacity: 0.5; }
+  to   { opacity: 0.9; }
+}
+
+@keyframes snow-fall {
+  from { transform: translateY(-60px); }
+  to   { transform: translateY(60px); }
+}
